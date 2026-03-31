@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Alex Morgan — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=EB+Garamond:wght@400;500&family=Cormorant+Garamond:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ivory: #f5f0e8;
+      --cream: #ede7d9;
+      --charcoal: #1c1c1c;
+      --ink: #2d2d2d;
+      --muted: #7a7060;
+      --gold: #a08c5b;
+      --gold-light: #c4a96a;
+      --border: #d5cabb;
+      --white: #fdfcf9;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--ivory);
+      color: var(--ink);
+      font-family: 'EB Garamond', Georgia, serif;
+      font-size: 18px;
+      line-height: 1.75;
+      overflow-x: hidden;
+    }
+
+    /* ── HEADER ── */
+    header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: var(--ivory);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 4rem;
+      height: 64px;
+      animation: slideDown .6s ease both;
+    }
+    @keyframes slideDown { from { transform: translateY(-100%); opacity:0; } to { transform: none; opacity:1; } }
+
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      letter-spacing: .08em;
+      color: var(--charcoal);
+      text-decoration: none;
+    }
+    .logo span { color: var(--gold); }
+
+    nav { display: flex; gap: 2.5rem; }
+    nav a {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: .88rem;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color .25s;
+    }
+    nav a:hover { color: var(--gold); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      padding-top: 64px;
+    }
+
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 6rem 4rem 6rem 6rem;
+      animation: fadeUp .9s .2s ease both;
+    }
+    @keyframes fadeUp { from { opacity:0; transform: translateY(30px); } to { opacity:1; transform:none; } }
+
+    .hero-eyebrow {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: .8rem;
+      letter-spacing: .3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: .8rem;
+    }
+    .hero-eyebrow::before {
+      content: '';
+      display: block;
+      width: 36px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    .hero-name {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 5vw, 4.5rem);
+      line-height: 1.1;
+      color: var(--charcoal);
+      margin-bottom: .5rem;
+    }
+    .hero-name em { font-style: italic; color: var(--gold); }
+
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      font-weight: 300;
+      color: var(--muted);
+      margin-bottom: 2rem;
+      letter-spacing: .05em;
+    }
+
+    .hero-bio {
+      max-width: 460px;
+      color: var(--ink);
+      opacity: .85;
+      margin-bottom: 2.5rem;
+      font-size: 1rem;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 1.2rem;
+      align-items: center;
+    }
+    .btn-primary {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: .82rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      padding: .85rem 2.4rem;
+      background: var(--charcoal);
+      color: var(--ivory);
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background .25s, color .25s;
+    }
+    .btn-primary:hover { background: var(--gold); color: var(--white); }
+    .btn-outline {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: .82rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      padding: .85rem 2.4rem;
+      background: transparent;
+      color: var(--charcoal);
+      border: 1px solid var(--charcoal);
+      text-decoration: none;
+      transition: background .25s, color .25s;
+    }
+    .btn-outline:hover { background: var(--charcoal); color: var(--ivory); }
+
+    .hero-right {
+      background: var(--cream);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      animation: fadeIn 1.1s .4s ease both;
+    }
+    @keyframes fadeIn { from { opacity:0; } to { opacity:1; } }
+
+    .hero-portrait {
+      width: 75%;
+      max-width: 380px;
+      aspect-ratio: 3/4;
+      background: var(--border);
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+    /* decorative frame */
+    .hero-portrait::before {
+      content: '';
+      position: absolute;
+      inset: -16px;
+      border: 1px solid var(--gold);
+      opacity: .5;
+      pointer-events: none;
+    }
+    .hero-portrait::after {
+      content: '';
+      position: absolute;
+      inset: -8px;
+      border: 1px solid var(--gold-light);
+      opacity: .25;
+      pointer-events: none;
+    }
+
+    /* decorative corner text */
+    .corner-text {
+      position: absolute;
+      bottom: 2.5rem;
+      right: 2.5rem;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: .7rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      writing-mode: vertical-rl;
+    }
+
+    /* ── DIVIDER ── */
+    .section-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1.5rem;
+      padding: 3rem 0;
+      color: var(--gold);
+      font-size: .7rem;
+      letter-spacing: .3em;
+      text-transform: uppercase;
+      font-family: 'Cormorant Garamond', serif;
+    }
+    .section-divider::before,
+    .section-divider::after {
+      content: '';
+      flex: 1;
+      max-width: 120px;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* ── SECTIONS ── */
+    section { padding: 5rem 6rem; }
+
+    .section-label {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: .78rem;
+      letter-spacing: .3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+    .section-heading {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.4rem;
+      color: var(--charcoal);
+      line-height: 1.15;
+      margin-bottom: 2.5rem;
+    }
+
+    /* ── ABOUT ── */
+    #about {
+      background: var(--white);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: start;
+    }
+    .about-text p { margin-bottom: 1.2rem; color: var(--ink); opacity: .9; }
+    .about-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+    .stat {
+      border-top: 1px solid var(--border);
+      padding-top: 1rem;
+    }
+    .stat-number {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      color: var(--gold);
+      display: block;
+    }
+    .stat-label {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: .82rem;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .skills-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .6rem;
+      margin-top: 1.5rem;
+    }
+    .skill-tag {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: .8rem;
+      letter-spacing: .1em;
+      padding: .35rem 1rem;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      background: var(--cream);
+    }
+
+    /* ── WORK ── */
+    #work { background: var(--ivory); }
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+    .project-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      transition: transform .3s ease, box-shadow .3s ease;
+      cursor: pointer;
+      text-decoration: none;
+      color: inherit;
+      display: block;
+    }
+    .project-card:hover { transform: translateY(-6px); box-shadow: 0 16px 40px rgba(0,0,0,.08); }
+    .card-image {
+      width: 100%;
+      aspect-ratio: 4/3;
+      background: var(--cream);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: .9rem;
+      color: var(--muted);
+      position: relative;
+      overflow: hidden;
+    }
+    .card-image .card-bg {
+      position: absolute;
+      inset: 0;
+      opacity: .35;
+    }
+    .card-image span { position: relative; z-index: 1; }
+
+    /* unique card colours */
+    .card-1 .card-bg { background: linear-gradient(135deg, #c4a96a 0%, #a08c5b 100%); }
+    .card-2 .card-bg { background: linear-gradient(135deg, #7a8a6a 0%, #5a6a4a 100%); }
+    .card-3 .card-bg { background: linear-gradient(135deg, #6a7a8a 0%, #4a5a6a 100%); }
+
+    .card-body { padding: 1.5rem; }
+    .card-category {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: .72rem;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: .5rem;
+    }
+    .card-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      color: var(--charcoal);
+      margin-bottom: .5rem;
+    }
+    .card-desc { font-size: .9rem; color: var(--muted); line-height: 1.6; }
+    .card-link {
+      display: inline-flex;
+      align-items: center;
+      gap: .4rem;
+      margin-top: 1rem;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: .78rem;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .card-link::after { content: '→'; transition: transform .2s; }
+    .project-card:hover .card-link::after { transform: translateX(4px); }
+
+    /* ── EXPERIENCE ── */
+    #experience { background: var(--white); }
+    .timeline { border-left: 1px solid var(--border); margin-left: 1rem; }
+    .timeline-item {
+      position: relative;
+      padding: 0 0 3rem 3rem;
+    }
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -5px;
+      top: 6px;
+      width: 9px;
+      height: 9px;
+      background: var(--gold);
+      border-radius: 50%;
+    }
+    .timeline-date {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: .78rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: .4rem;
+    }
+    .timeline-role {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      color: var(--charcoal);
+      margin-bottom: .2rem;
+    }
+    .timeline-org {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem;
+      color: var(--muted);
+      font-style: italic;
+      margin-bottom: .8rem;
+    }
+    .timeline-desc { font-size: .95rem; color: var(--ink); opacity: .85; max-width: 560px; }
+
+    /* ── CONTACT ── */
+    #contact {
+      background: var(--charcoal);
+      color: var(--ivory);
+      text-align: center;
+      padding: 7rem 6rem;
+    }
+    #contact .section-label { color: var(--gold-light); }
+    #contact .section-heading { color: var(--ivory); margin-bottom: 1rem; }
+    #contact p { color: rgba(245,240,232,.65); max-width: 480px; margin: 0 auto 2.5rem; }
+    .contact-email {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      font-style: italic;
+      color: var(--gold-light);
+      text-decoration: none;
+      display: block;
+      margin-bottom: 2.5rem;
+    }
+    .contact-email:hover { text-decoration: underline; }
+    .social-row { display: flex; gap: 1.5rem; justify-content: center; margin-top: 1rem; }
+    .social-link {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: .78rem;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: rgba(245,240,232,.5);
+      text-decoration: none;
+      transition: color .2s;
+    }
+    .social-link:hover { color: var(--gold-light); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #111;
+      color: rgba(245,240,232,.3);
+      text-align: center;
+      padding: 1.5rem;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: .78rem;
+      letter-spacing: .1em;
+    }
+
+    /* ── SCROLL ANIMATIONS ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <a class="logo" href="#"><span>A</span>lex Morgan</a>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#work">Work</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-left">
+      <div class="hero-eyebrow">Portfolio</div>
+      <h1 class="hero-name">Alex <em>Morgan</em></h1>
+      <p class="hero-title">Senior Software Engineer</p>
+      <p class="hero-bio">
+        I craft thoughtful digital experiences — from elegant backend systems to polished user interfaces. Passionate about clean code, purposeful design, and building things that endure.
+      </p>
+      <div class="hero-cta">
+        <a class="btn-primary" href="#work">View My Work</a>
+        <a class="btn-outline" href="#contact">Get In Touch</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-portrait">Your Photo Here</div>
+      <div class="corner-text">Est. 2024</div>
+    </div>
+  </div>
+
+  <div class="section-divider">Selected Works</div>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="about-text reveal">
+      <div class="section-label">About Me</div>
+      <h2 class="section-heading">Crafting with<br><em>purpose &amp; precision</em></h2>
+      <p>With over eight years in the field, I specialise in building robust, scalable systems using .NET and modern web technologies. I believe that great software is indistinguishable from great design.</p>
+      <p>My approach is methodical yet creative — every solution is considered, every line of code intentional. I thrive on complex challenges that demand both technical rigour and human-centred thinking.</p>
+      <div class="skills-list">
+        <span class="skill-tag">.NET / C#</span>
+        <span class="skill-tag">ASP.NET Core</span>
+        <span class="skill-tag">Azure</span>
+        <span class="skill-tag">SQL / EF Core</span>
+        <span class="skill-tag">TypeScript</span>
+        <span class="skill-tag">React</span>
+        <span class="skill-tag">REST &amp; GraphQL</span>
+        <span class="skill-tag">Docker</span>
+      </div>
+    </div>
+    <div class="reveal" style="animation-delay:.15s">
+      <div class="about-stats">
+        <div class="stat"><span class="stat-number">8+</span><span class="stat-label">Years Experience</span></div>
+        <div class="stat"><span class="stat-number">40+</span><span class="stat-label">Projects Delivered</span></div>
+        <div class="stat"><span class="stat-number">12</span><span class="stat-label">Happy Clients</span></div>
+        <div class="stat"><span class="stat-number">3</span><span class="stat-label">Awards Won</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORK -->
+  <section id="work">
+    <div class="section-label reveal">Selected Projects</div>
+    <h2 class="section-heading reveal">Work that speaks<br><em>for itself</em></h2>
+    <div class="projects-grid">
+      <a class="project-card card-1 reveal" href="#">
+        <div class="card-image"><div class="card-bg"></div><span>Project Preview</span></div>
+        <div class="card-body">
+          <div class="card-category">Enterprise · .NET 8</div>
+          <div class="card-title">Claims Management Platform</div>
+          <div class="card-desc">A high-throughput insurance claims system processing 50,000+ transactions daily with real-time dashboards.</div>
+          <div class="card-link">View Case Study</div>
+        </div>
+      </a>
+      <a class="project-card card-2 reveal" href="#" style="animation-delay:.1s">
+        <div class="card-image"><div class="card-bg"></div><span>Project Preview</span></div>
+        <div class="card-body">
+          <div class="card-category">SaaS · Azure · React</div>
+          <div class="card-title">Analytics Dashboard</div>
+          <div class="card-desc">A multi-tenant analytics platform with live data pipelines, custom reporting, and role-based access control.</div>
+          <div class="card-link">View Case Study</div>
+        </div>
+      </a>
+      <a class="project-card card-3 reveal" href="#" style="animation-delay:.2s">
+        <div class="card-image"><div class="card-bg"></div><span>Project Preview</span></div>
+        <div class="card-body">
+          <div class="card-category">API · Microservices</div>
+          <div class="card-title">E-Commerce Engine</div>
+          <div class="card-desc">Modular microservices architecture supporting a retail group with 2M+ monthly active users across five regions.</div>
+          <div class="card-link">View Case Study</div>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="section-label reveal">Career</div>
+    <h2 class="section-heading reveal">Experience &amp;<br><em>Education</em></h2>
+    <div class="timeline reveal">
+      <div class="timeline-item">
+        <div class="timeline-date">2021 — Present</div>
+        <div class="timeline-role">Senior Software Engineer</div>
+        <div class="timeline-org">Meridian Technologies, London</div>
+        <div class="timeline-desc">Leading the architecture and delivery of enterprise-grade .NET solutions. Mentoring a team of six engineers, driving adoption of modern practices including TDD and CI/CD.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">2018 — 2021</div>
+        <div class="timeline-role">Software Engineer</div>
+        <div class="timeline-org">Vantage Systems, Manchester</div>
+        <div class="timeline-desc">Developed and maintained a suite of financial applications using ASP.NET Core and React. Reduced system latency by 40% through targeted performance optimisation.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">2016 — 2018</div>
+        <div class="timeline-role">Junior Developer</div>
+        <div class="timeline-org">Clearpath Digital, Bristol</div>
+        <div class="timeline-desc">Built internal tooling and client-facing web applications. Gained deep experience with SQL Server, Entity Framework, and agile methodologies.</div>
+      </div>
+      <div class="timeline-item" style="padding-bottom:0">
+        <div class="timeline-date">2012 — 2016</div>
+        <div class="timeline-role">BSc Computer Science, First Class</div>
+        <div class="timeline-org">University of Edinburgh</div>
+        <div class="timeline-desc">Specialised in distributed systems and software engineering. Dissertation on concurrent data structures in C#.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="section-label">Contact</div>
+    <h2 class="section-heading">Let's work<br><em>together</em></h2>
+    <p>Available for freelance projects, consulting engagements, and senior full-time opportunities.</p>
+    <a class="contact-email" href="mailto:alex@example.com">alex@example.com</a>
+    <a class="btn-outline" href="mailto:alex@example.com" style="color:var(--ivory);border-color:var(--ivory);display:inline-block;">Send a Message</a>
+    <div class="social-row">
+      <a class="social-link" href="#">LinkedIn</a>
+      <a class="social-link" href="#">GitHub</a>
+      <a class="social-link" href="#">CV / Résumé</a>
+    </div>
+  </section>
+
+  <footer>© 2024 Alex Morgan · All rights reserved</footer>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+    }, { threshold: .12 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
